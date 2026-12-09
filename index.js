@@ -26,7 +26,7 @@ const lookupUnit = (unit, name) => {
  * @param {number} v
  * @return {number|undefined}
  */
-const smaller = (unit, v) => { for (const u in unit) if (unit[u] < v) return unit[u] }
+const smaller = (unit, v) => { for (const u in unit) if (unit[u] < v && typeof unit[u] == 'number') return unit[u] }
 
 /**
  * convert `str` to ms

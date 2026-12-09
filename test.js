@@ -416,3 +416,26 @@ t('unit guessing follows descending locale unit order', t => {
 	} finally { parse.unit = en }
 	t.end()
 })
+
+t('unit guessing skips locale settings listed before the units', t => {
+	// en units with a no-break space digit group, as fr and ru use
+	const unit = Object.create(en)
+	unit.group = ' '
+	unit.decimal = ','
+	parse.unit = unit
+	try {
+		t.equal(parse('1h30'), 1 * h + 30 * m)
+		t.equal(parse('1:30'), 1 * m + 30 * s)
+		t.equal(parse('1:30:00'), 1 * h + 30 * m)
+		t.equal(parse('1:30 h'), 1 * h + 30 * m)
+		t.equal(parse('1,5 h 30'), 2 * h)
+		t.equal(parse('10 000 s'), 10000 * s)
+
+		// a space group or an empty placeholder must not act as a 0 ms unit
+		parse.unit = { group: ' ', placeholder: '', decimal: '.', h: 3600000, m: 60000, s: 1000, ms: 1 }
+		t.equal(parse('1h30'), 5400000)
+		t.equal(parse('1:30'), 90000)
+		t.equal(parse('1:30:00'), 5400000)
+	} finally { parse.unit = en }
+	t.end()
+})
