@@ -38,8 +38,12 @@ const smaller = (unit, v) => { for (const u in unit) if (unit[u] < v && typeof u
 export default function parse(str = '', format = 'ms') {
   let result = null, prev, unit = parse.unit
 
-  if (unit.placeholder !== placeholder || unit.group !== group)
-    groupRE = new RegExp(`(\\d)[${(placeholder = unit.placeholder) ?? ''}${(group = unit.group) ?? ''}](?=\\d)`, 'g')
+  if (unit.placeholder !== placeholder || unit.group !== group) {
+    placeholder = unit.placeholder
+    group = unit.group
+    const separators = `${placeholder ?? ''}${group ?? ''}`.replace(/[\\[\]^-]/g, '\\$&')
+    groupRE = new RegExp(`(\\d)[${separators}](?=\\d)`, 'g')
+  }
 
   str = String(str)
   let s = str.replace(groupRE, '$1') // clean up group separators / placeholders
