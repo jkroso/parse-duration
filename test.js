@@ -393,6 +393,20 @@ t('custom locale without group/placeholder', t => {
 	t.end()
 })
 
+t('custom digit separators are matched literally', t => {
+	try {
+		parse.unit = { ...en, placeholder: ' _-' }
+		t.equal(parse('1-234 ms'), 1234)
+		t.equal(parse('1234 ms'), 1234)
+		t.equal(parse('-1-234 ms'), -1234)
+
+		parse.unit = { ...en, placeholder: '^]' }
+		t.equal(parse('1^234]567 ms'), 1234567)
+		t.equal(parse('1234 ms'), 1234)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('numbers with long digit runs are not split into separate matches', t => {
 	t.equal(parse('0.30000000000000004s'), 0.30000000000000004 * 1000)
 	t.equal(parse('0.12345678901234567s'), 0.12345678901234567 * 1000)
