@@ -190,6 +190,27 @@ t('format is matched like an input unit', t => {
 	t.end()
 })
 
+t('format: unit config keys fall back to ms', t => {
+	// group, decimal and placeholder are locale settings, not units
+	t.equal(parse('2h', 'group'), 7200000)
+	t.equal(parse('2h', 'decimal'), 7200000)
+	t.equal(parse('2h', 'placeholder'), 7200000)
+	t.equal(parse('2h', 'Groups'), 7200000)
+	t.equal(parse('1h 30', 'decimal'), 5400000)
+
+	try {
+		// the fr group is a no-break space, which used to turn into a division by 0
+		parse.unit = fr
+		t.equal(parse('2 h', 'group'), 7200000)
+
+		// inherited names in a plain object locale are not units either
+		parse.unit = { h: 3600000, m: 60000, s: 1000, ms: 1, decimal: '.' }
+		t.equal(parse('2h', 'constructor'), 7200000)
+		t.equal(parse('2h', 'decimal'), 7200000)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('unicode support', t => {
 	parse.unit['сек'] = parse.unit['s'] // ru seconds
 	t.equal(parse('5сек'), 5000)
