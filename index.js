@@ -61,5 +61,6 @@ export default function parse(str = '', format = 'ms') {
     }
   }
 
-  return result && ((result / (lookupUnit(unit, format) || 1)) * (str.trimStart()[0] === '-' ? -1 : 1))
+  const f = lookupUnit(unit, format) // unknown formats and locale settings like `group` fall back to ms
+  return result && ((result / (typeof f == 'number' && f || 1)) * (str.trimStart()[0] === '-' ? -1 : 1))
 }
