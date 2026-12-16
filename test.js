@@ -262,6 +262,22 @@ t('locales', t => {
 	t.end()
 })
 
+t('locale unit names accept decomposed accents', t => {
+	parse.unit = fr
+	t.equal(parse('2 années'), 2 * y)
+	t.equal(parse('2 anne\u0301es'), 2 * y)
+	t.equal(parse('2 années', 'anne\u0301es'), 2)
+
+	parse.unit = es
+	t.equal(parse('2 días'), 2 * d)
+	t.equal(parse('2 DI\u0301AS'), 2 * d)
+	t.equal(parse('1 an\u0303o 2 di\u0301as', 'di\u0301as'), y / d + 2)
+	t.equal(parse('2', 'di\u0301as'), 2)
+
+	parse.unit = en
+	t.end()
+})
+
 t('locale plural forms', t => {
 	parse.unit = de
 	t.equal(parse('1 Stunde 30 Minuten', 'm'), 90)

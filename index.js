@@ -41,7 +41,8 @@ export default function parse(str = '', format = 'ms') {
   if (unit.placeholder !== placeholder || unit.group !== group)
     groupRE = new RegExp(`(\\d)[${(placeholder = unit.placeholder) ?? ''}${(group = unit.group) ?? ''}](?=\\d)`, 'g')
 
-  str = String(str)
+  str = String(str).normalize()
+  if (format !== 'ms') format = String(format).normalize()
   let s = str.replace(groupRE, '$1') // clean up group separators / placeholders
   if (unit.decimal !== '.') s = s.replaceAll(unit.decimal, '.') // normalize decimal separator
 
