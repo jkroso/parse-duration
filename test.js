@@ -211,6 +211,20 @@ t('format: unit config keys fall back to ms', t => {
 	t.end()
 })
 
+t('format fallback for unitless input', t => {
+	// unknown formats and locale settings fall back to ms, same as parse(str)
+	t.equal(parse('30', 'bogus'), 30)
+	t.equal(parse('30', 'group'), 30)
+	t.equal(parse('30', 'decimal'), 30)
+	t.equal(parse('30', 'placeholder'), 30)
+	t.equal(parse('0', 'bogus'), 0)
+	try {
+		parse.unit = fr
+		t.equal(parse('30', 'group'), 30)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('unicode support', t => {
 	parse.unit['сек'] = parse.unit['s'] // ru seconds
 	t.equal(parse('5сек'), 5000)
