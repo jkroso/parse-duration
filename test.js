@@ -275,6 +275,8 @@ t('locale unit names accept decomposed accents', t => {
 	t.equal(parse('2', 'di\u0301as'), 2)
 
 	parse.unit = en
+	t.equal(parse('5h\uFE0F'), 5 * h) // stray mark
+	t.equal(parse('5\uFE0F\u20E3'), 5) // keycap
 	t.end()
 })
 
