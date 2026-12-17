@@ -37,6 +37,8 @@ const smaller = (unit, v) => { for (const u in unit) if (unit[u] < v && typeof u
  */
 export default function parse(str = '', format = 'ms') {
   let result = null, prev, unit = parse.unit
+  const formatUnit = lookupUnit(unit, format)
+  const f = typeof formatUnit == 'number' && formatUnit || 1
 
   if (unit.placeholder !== placeholder || unit.group !== group)
     groupRE = new RegExp(`(\\d)[${(placeholder = unit.placeholder) ?? ''}${(group = unit.group) ?? ''}](?=\\d)`, 'g')
@@ -52,7 +54,7 @@ export default function parse(str = '', format = 'ms') {
     // eg. 1:30:00 -> 1h30m0s, 1:30 -> 1m30s, 1h30 -> 1h30m
     let v = m[2] ? lookupUnit(unit, m[2])
       : segs.length > 1 ? 1000 * 60 ** (segs.length - 1)
-      : prev ? smaller(unit, prev) : lookupUnit(unit, format)
+      : prev ? smaller(unit, prev) : f
 
     // clock segments descend through units, eg. 1:30 h -> 1h30m
     for (const seg of segs) {
@@ -61,6 +63,5 @@ export default function parse(str = '', format = 'ms') {
     }
   }
 
-  const f = lookupUnit(unit, format) // unknown formats and locale settings like `group` fall back to ms
-  return result && ((result / (typeof f == 'number' && f || 1)) * (str.trimStart()[0] === '-' ? -1 : 1))
+  return result && ((result / f) * (str.trimStart()[0] === '-' ? -1 : 1))
 }
