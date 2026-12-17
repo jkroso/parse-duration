@@ -86,9 +86,10 @@ t('μs, ns, extend units', t => {
 	t.equal(parse('1µs'), 1 / 1000)
 	t.equal(parse('1us'), 1 / 1000)
 
-	// not standard µs
-	parse.unit.μs = parse.unit.µs
+	// the Greek letter mu (U+03BC) that Intl prints, as well as the micro sign (U+00B5)
 	t.equal(parse('1μs'), 1 / 1000)
+	t.equal(parse('5 μs'), parse('5 µs'))
+	t.equal(parse('1ms 500μs'), 1.5)
 
 	t.end()
 })
@@ -352,6 +353,7 @@ t('locale short forms', t => {
 	parse.unit = id
 	t.equal(parse('5 md'), 5)
 	t.equal(parse('5 ndtk'), 5 * ns)
+	t.equal(parse('1 μd'), 1 / 1000)
 
 	parse.unit = en
 	t.end()
