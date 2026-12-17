@@ -10,7 +10,7 @@ unit.jam = unit.j = en.h
 unit.menit = unit.mnt = en.m
 unit.detik = unit.dtk = unit.det = en.s
 unit.milidetik = unit.md = en.ms
-unit.mikrodetik = en.us
+unit.mikrodetik = unit.μd = en.us
 unit.nanodetik = unit.ndtk = en.ns
 
 unit.group = '.'

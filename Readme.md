@@ -51,8 +51,8 @@ parse('1hr 20mins', 'm')    // => 80
 parse('1hr 20mins', 'MINS') // => 80, same matching rules as input units
 
 // add units
-parse.unit['μs'] = parse.unit.microsecond
-parse('5μs')                // => 0.005
+parse.unit.fortnight = parse.unit.week * 2
+parse('1 fortnight')        // => 14 * d
 ```
 
 ## Locales
