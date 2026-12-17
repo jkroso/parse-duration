@@ -1,6 +1,9 @@
 import en from './locale/en.js'
 
-const durationRE = /(\d+(?::\d+){1,2}(?:\.\d*)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*([\p{L}]{0,14})/gu
+const durationRE = /(\d+(?::\d+){1,2}(?:\.\d*)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*((?:\p{L}[\p{L}\p{M}]{0,13})?)/gu
+
+// combining marks, eg. the accent in a decomposed é
+const markRE = /\p{M}/u
 
 parse.unit = en
 
@@ -8,7 +11,8 @@ parse.unit = en
 let groupRE, placeholder = null, group
 
 /**
- * look up a unit name, ignoring case and a trailing plural `s`
+ * look up a unit name, ignoring case and a trailing plural `s`;
+ * accents are composed only if the name is not found as is, so that known units cost nothing extra
  *
  * @param {object} unit
  * @param {string} name
@@ -17,6 +21,7 @@ let groupRE, placeholder = null, group
 const lookupUnit = (unit, name) => {
   name = String(name).toLowerCase()
   return unit[name] ?? (name.endsWith('s') ? unit[name.slice(0, -1)] : undefined)
+    ?? (markRE.test(name) ? lookupUnit(unit, name.normalize().replace(/\p{M}/gu, '')) : undefined)
 }
 
 /**
