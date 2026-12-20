@@ -16,5 +16,6 @@ unit.nanodetik = unit.ndtk = en.ns
 unit.group = '.'
 unit.decimal = ','
 unit.placeholder = ' _'
+unit.clock = '.'
 
 export default unit

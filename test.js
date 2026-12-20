@@ -438,6 +438,26 @@ t('locale separators', t => {
 	t.end()
 })
 
+t('locale clock separator', t => {
+	// id writes clock times with dots, as Intl.DurationFormat('id', { style: 'digital' }) prints
+	parse.unit = id
+	try {
+		t.equal(parse('1.30.05'), 1 * h + 30 * m + 5 * s)
+		t.equal(parse('1.30.05,25'), 1 * h + 30 * m + 5250)
+		t.equal(parse('1.30'), 1 * m + 30 * s)
+		t.equal(parse('1.30 jam'), 1 * h + 30 * m)
+		t.equal(parse('2 thn, 5 mgg, 0.12.00'), 2 * y + 5 * 7 * d + 12 * m)
+		t.equal(parse('-1.30.00', 'm'), -90)
+		// digit groups of three are still groups
+		t.equal(parse('1.234 detik'), 1234 * s)
+		t.equal(parse('1.234.567,5 ms'), 1234567.5)
+		t.equal(parse('10.000,65 detik'), 10000650)
+		t.equal(parse('1:30'), 1 * m + 30 * s)
+		t.equal(parse('1clock'), null)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('custom locale without group/placeholder', t => {
 	const unit = Object.create(null)
 	unit.s = 1000
