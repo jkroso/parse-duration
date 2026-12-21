@@ -2,6 +2,9 @@ import en from './locale/en.js'
 
 const durationRE = /(\d+(?::\d+){1,2}(?:\.\d*)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*((?:\p{L}[\p{L}\p{M}]{0,13})?)/gu
 
+// a leading minus: ASCII hyphen-minus or U+2212 MINUS SIGN, which Intl prints in eg. sv, fi and nb
+const minusRE = /^\s*[-\u2212]/
+
 // combining marks, eg. the accent in a decomposed é
 const markRE = /\p{M}/u
 
@@ -72,5 +75,5 @@ export default function parse(str = '', format = 'ms') {
     }
   }
 
-  return result && ((result / f) * (str.trimStart()[0] === '-' ? -1 : 1))
+  return result && ((result / f) * (minusRE.test(str) ? -1 : 1))
 }
