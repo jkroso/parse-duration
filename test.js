@@ -253,6 +253,7 @@ t('clock format', t => {
 	// units name the first segment, the rest descend
 	t.equal(parse('1:30 h'), 1 * h + 30 * m)
 	t.equal(parse('1:30min'), 1 * m + 30 * s)
+	t.equal(parse('1:30 h 15'), 1 * h + 30 * m + 15 * s)
 	t.equal(parse('1:12 days'), 1 * d + 12 * h)
 	// combined with units
 	t.equal(parse('2d 1:30:00'), 2 * d + 1 * h + 30 * m)
