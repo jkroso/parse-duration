@@ -106,6 +106,10 @@ t('combined', t => {
 	t.equal(parse(' -1hr 40mins'), -1 * h - 40 * m)
 	t.equal(parse('  -1h'), -1 * h)
 	t.equal(parse('\t-30m'), -30 * m)
+	// U+2212 MINUS SIGN, as Intl prints negatives in sv, fi and nb
+	t.equal(parse('\u22121h'), -1 * h)
+	t.equal(parse(' \u22121hr 40mins'), -1 * h - 40 * m)
+	t.equal(parse('\u22121.5 h'), -1.5 * h)
 	t.equal(parse('2e3s'), 2000 * s)
 	t.end()
 })
