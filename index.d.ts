@@ -14,6 +14,7 @@ export type Units = {
   group: string;
   decimal: string;
   placeholder?: string;
+  clock?: string;
 }
 declare const durationRE: RegExp;
 

@@ -13,6 +13,12 @@ parse.unit = en
 // group/placeholder cleanup regex — rebuilt only when the locale strings change
 let groupRE, placeholder = null, group
 
+// clock separator regex for locales that write clock times with another sign than `:`, eg. 1.30.00 in id
+let clockRE = null, clock
+
+// escape characters with a special meaning inside a regex character class
+const classEscape = str => str.replace(/[\\[\]^-]/g, '\\$&')
+
 /**
  * look up a unit name, ignoring case and a trailing plural `s`;
  * accents are composed only if the name is not found as is, so that known units cost nothing extra
@@ -51,12 +57,21 @@ export default function parse(str = '', format = 'ms') {
   if (unit.placeholder !== placeholder || unit.group !== group) {
     placeholder = unit.placeholder
     group = unit.group
-    const separators = `${placeholder ?? ''}${group ?? ''}`.replace(/[\\[\]^-]/g, '\\$&')
+    const separators = classEscape(`${placeholder ?? ''}${group ?? ''}`)
     groupRE = new RegExp(`(\\d)[${separators}](?=\\d)`, 'g')
   }
 
+  if (unit.clock !== clock) {
+    clock = unit.clock
+    // a clock segment has exactly two digits, a digit group has three
+    clockRE = typeof clock == 'string' && clock && clock !== ':'
+      ? new RegExp(`(?<=\\d)[${classEscape(clock)}](?=\\d{2}(?!\\d))`, 'g')
+      : null
+  }
+
   str = String(str)
-  let s = str.replace(groupRE, '$1') // clean up group separators / placeholders
+  let s = clockRE ? str.replace(clockRE, ':') : str // read the locale clock separator as `:`
+  s = s.replace(groupRE, '$1') // clean up group separators / placeholders
   if (unit.decimal !== '.') s = s.replaceAll(unit.decimal, '.') // normalize decimal separator
 
   durationRE.lastIndex = 0
