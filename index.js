@@ -66,10 +66,11 @@ export default function parse(str = '', format = 'ms') {
       : prev ? smaller(unit, prev) : f
 
     // clock segments descend through units, eg. 1:30 h -> 1h30m
-    for (const seg of segs) {
-      if (typeof v == 'number') result = (result || 0) + seg * v
-      prev = v, v = smaller(unit, v)
+    for (let i = 0; i < segs.length; i++) {
+      if (i) v = smaller(unit, v)
+      if (typeof v == 'number') result = (result || 0) + segs[i] * v
     }
+    prev = v
   }
 
   return result && ((result / f) * (str.trimStart()[0] === '-' ? -1 : 1))
