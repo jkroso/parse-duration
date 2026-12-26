@@ -34,13 +34,17 @@ const lookupUnit = (unit, name) => {
 }
 
 /**
- * next smaller unit than `v`, eg. h -> m
+ * next smaller unit than `v`, eg. h -> m;
+ * walks the prototypes itself, since `for in` collects every inherited key before the first step
  *
  * @param {object} unit
  * @param {number} v
  * @return {number|undefined}
  */
-const smaller = (unit, v) => { for (const u in unit) if (unit[u] < v && typeof unit[u] == 'number') return unit[u] }
+const smaller = (unit, v) => {
+  for (let o = unit; o; o = Object.getPrototypeOf(o))
+    for (const u of Object.keys(o)) if (unit[u] < v && typeof unit[u] == 'number') return unit[u]
+}
 
 /**
  * convert `str` to ms
