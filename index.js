@@ -57,8 +57,18 @@ export default function parse(str = '', format = 'ms') {
   if (unit.placeholder !== placeholder || unit.group !== group) {
     placeholder = unit.placeholder
     group = unit.group
-    const separators = classEscape(`${placeholder ?? ''}${group ?? ''}`)
-    groupRE = new RegExp(`(\\d)[${separators}](?=\\d)`, 'g')
+    const separators = `${placeholder ?? ''}${group ?? ''}`
+    const space = [...separators].filter(c => /\s/.test(c))
+    const punct = [...separators].filter(c => !/\s/.test(c))
+    // whitespace only groups digits in threes, eg. 10 000; otherwise it
+    // separates segments, eg. the inferred units in 1h 30 15
+    const alternatives = [
+      punct.length && `[${classEscape(punct.join(''))}](?=\d)`,
+      space.length && `[${classEscape(space.join(''))}](?=\d{3}(?!\d))`
+    ].filter(Boolean)
+    groupRE = alternatives.length
+      ? new RegExp(`(\d)(?:${alternatives.join('|')})`, 'g')
+      : new RegExp('(?!)', 'g')
   }
 
   if (unit.clock !== clock) {
