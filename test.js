@@ -10,6 +10,7 @@ import fr from './locale/fr.js'
 import ja from './locale/ja.js'
 import zh from './locale/zh.js'
 import id from './locale/id.js'
+import pt from './locale/pt.js'
 
 let { ns, h, mo, s, ms, d, y, m } = parse.unit
 
@@ -457,6 +458,27 @@ t('locale separators', t => {
 	t.equal(parse('5\u202Fh'), 5 * 3600000)
 
 	parse.unit = en
+	t.end()
+})
+
+t('locale no-break space digit groups', t => {
+	parse.unit = pt
+	try {
+		// Intl.NumberFormat('pt-PT') groups digits with a no-break space (U+00A0)
+		t.equal(parse('15\u00A0000 segundos'), 15000 * 1000)
+		t.equal(parse('1\u00A0234\u00A0567,25 ms'), 1234567.25)
+		// pt-BR groups with a dot
+		t.equal(parse('15.000 segundos'), 15000 * 1000)
+
+		// de-AT and es-CR do the same
+		parse.unit = de
+		t.equal(parse('15\u00A0000 Sekunden'), 15000 * 1000)
+		t.equal(parse('15.000 Sekunden'), 15000 * 1000)
+
+		parse.unit = es
+		t.equal(parse('15\u00A0000 segundos'), 15000 * 1000)
+		t.equal(parse('15.000 segundos'), 15000 * 1000)
+	} finally { parse.unit = en }
 	t.end()
 })
 

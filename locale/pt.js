@@ -15,5 +15,7 @@ unit.nanossegundo = en.ns
 
 unit.group = '.'
 unit.decimal = ','
+// Intl.NumberFormat('pt-PT') groups digits with a no-break space (U+00A0)
+unit.placeholder = en.placeholder + '\u00A0'
 
 export default unit
