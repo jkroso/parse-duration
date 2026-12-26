@@ -239,6 +239,9 @@ t('unicode support', t => {
 t('unit guessing', t => {
 	t.equal(parse('2m30'), 150000)
 	t.equal(parse('3d 1h 15'), 3 * d + h + 15 * m)
+	// a space between bare segments separates them, it does not group digits
+	t.equal(parse('1h 30 15'), h + 30 * m + 15 * s)
+	t.equal(parse('3d 1 15'), 3 * d + h + 15 * m)
 	t.end()
 })
 
@@ -416,6 +419,8 @@ t('locale separators', t => {
 	t.equal(parse('30,000.65 seconds'), 30000650)
 	// separators between single digits must all be removed
 	t.equal(parse('1_2_3s'), 123000)
+	// but a space still groups digits in threes
+	t.equal(parse('10 000 seconds'), 10000 * s)
 	t.equal(parse('1,2,3s'), 123000)
 
 	parse.unit = de
