@@ -8,7 +8,7 @@ unit.semana = unit.sem = en.w
 unit.día = en.d
 unit.hora = en.h
 unit.minuto = en.m
-unit.segundo = en.s
+unit.segundo = unit.seg = en.s
 unit.milisegundo = en.ms
 unit.microsegundo = en.us
 unit.nanosegundo = en.ns
