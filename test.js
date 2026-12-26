@@ -368,6 +368,23 @@ t('locale counter forms', t => {
 	t.end()
 })
 
+t('zh traditional characters', t => {
+	// as Intl.DurationFormat prints them in zh-TW and zh-HK
+	parse.unit = zh
+	t.equal(parse('1 年 3 個月'), y + 3 * mo)
+	t.equal(parse('2 週', 'd'), 14)
+	t.equal(parse('2 個星期', 'd'), 14)
+	t.equal(parse('2 天 5 小時'), 2 * d + 5 * h)
+	t.equal(parse('2 個小時 30 分鐘', 'm'), 150)
+	t.equal(parse('3 時 20 分', 'm'), 200)
+	t.equal(parse('30 秒鐘'), 30 * s)
+	t.equal(parse('5 奈秒'), 5 * ns)
+	t.equal(parse('5 納秒'), 5 * ns)
+
+	parse.unit = en
+	t.end()
+})
+
 t('locale short forms', t => {
 	// short unit names that Intl.NumberFormat prints with unitDisplay: 'short'
 	parse.unit = de
