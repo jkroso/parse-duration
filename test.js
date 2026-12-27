@@ -344,6 +344,7 @@ t('locale plural forms', t => {
 
 	parse.unit = es
 	t.equal(parse('2 meses'), 2 * mo)
+	t.equal(parse('1 h, 46 min, 40 seg.'), 6400000)
 
 	parse.unit = en
 	t.end()
