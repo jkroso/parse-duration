@@ -488,6 +488,24 @@ t('locale no-break space digit groups', t => {
 	t.end()
 })
 
+t('locale apostrophe digit groups', t => {
+	try {
+		// Intl.NumberFormat groups digits with an apostrophe in fr-CH and de-CH,
+		// U+0027 or, for de-CH in older ICU data, U+2019
+		parse.unit = fr
+		t.equal(parse("1'234 h"), 1234 * h)
+		t.equal(parse("1'234'567,25 ms"), 1234567.25)
+		// an apostrophe that is not between digits is left alone
+		t.equal(parse("'2 h' 5 min"), 2 * h + 5 * m)
+
+		parse.unit = de
+		t.equal(parse("1'234 Stunden"), 1234 * h)
+		t.equal(parse('1\u2019234 Stunden'), 1234 * h)
+		t.equal(parse('1.234 Stunden'), 1234 * h)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('locale clock separator', t => {
 	// id writes clock times with dots, as Intl.DurationFormat('id', { style: 'digital' }) prints
 	parse.unit = id
