@@ -1,4 +1,4 @@
-export type Units = {
+type Known = {
   y: 31557600000
   mo: 2629800000
   w: 604800000
@@ -9,26 +9,33 @@ export type Units = {
   ms: 1
   us: 1e-3
   ns: 1e-6
-  [key: string]: number;
-} & {
+}
+
+type Settings = {
   group: string;
   decimal: string;
   placeholder?: string;
   clock?: string;
 }
+
+export type Units = Known & Settings & { [key: string]: number }
+
+/** Units as assigned to `parse.unit`: the index signature must cover the string settings too. */
+export type Locale = Known & Settings & { [key: string]: number | string | undefined }
+
 declare const durationRE: RegExp;
 
-declare namespace parse {
-  let unit: Units;
+declare const parse: {
+  /**
+   * Convert a string to milliseconds.
+   *
+   * @param {string} str - The string to parse.
+   * @param {string} format - The format to use for conversion (default is 'ms').
+   * @returns {number|null} - The parsed duration in milliseconds.
+   */
+  (str?: string, format?: string): number | null;
+  get unit(): Units;
+  set unit(unit: Locale);
 }
-
-/**
- * Convert a string to milliseconds.
- *
- * @param {string} str - The string to parse.
- * @param {string} format - The format to use for conversion (default is 'ms').
- * @returns {number|null} - The parsed duration in milliseconds.
- */
-declare function parse(str?: string, format?: string): number | null;
 
 export default parse;
