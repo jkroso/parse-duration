@@ -2,10 +2,10 @@ import en from './en.js'
 
 const unit = Object.create(en)
 
-unit.año = unit.a = en.y
-unit.mes = unit.meses = en.mo
+unit.año = unit.a = unit.aa = en.y
+unit.mes = unit.meses = unit.mm = en.mo
 unit.semana = unit.sem = en.w
-unit.día = en.d
+unit.día = unit.dd = en.d
 unit.hora = en.h
 unit.minuto = en.m
 unit.segundo = unit.seg = en.s
