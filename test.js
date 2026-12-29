@@ -506,6 +506,30 @@ t('locale apostrophe digit groups', t => {
 	t.end()
 })
 
+t('locale decimal point', t => {
+	try {
+		// Intl.NumberFormat writes a decimal point in de-CH and es-MX
+		parse.unit = de
+		t.equal(parse('1.5 Stunden'), 1.5 * h)
+		t.equal(parse('0.125 h'), 0.125 * h)
+		t.equal(parse('-2.25 h 1.5 min'), -(2.25 * h + 1.5 * m))
+		t.equal(parse("1'234.5 h"), 1234.5 * h)
+		// three digits after the dot are still a group
+		t.equal(parse('1.234 h'), 1234 * h)
+		t.equal(parse('10.000 h'), 10000 * h)
+		t.equal(parse('1.234.567,5 ms'), 1234567.5)
+
+		parse.unit = es
+		t.equal(parse('1.5 horas'), 1.5 * h)
+
+		// two digits are still a clock segment in id
+		parse.unit = id
+		t.equal(parse('1.5 jam'), 1.5 * h)
+		t.equal(parse('1.30 jam'), 1 * h + 30 * m)
+	} finally { parse.unit = en }
+	t.end()
+})
+
 t('locale clock separator', t => {
 	// id writes clock times with dots, as Intl.DurationFormat('id', { style: 'digital' }) prints
 	parse.unit = id
