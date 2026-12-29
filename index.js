@@ -68,8 +68,8 @@ export default function parse(str = '', format = 'ms') {
     // separates segments, eg. the inferred units in 1h 30 15
     const alternatives = [
       punct.length && `[${classEscape(punct.join(''))}](?=\\d)`,
-      // a single dot not followed by three digits is a decimal point, eg. 1.5 in de-CH and es-MX
-      separators.includes('.') && '\\.(?:(?<!(?<!\\d)0\\.)(?=\\d{3}(?!\\d))|(?=\\d+[.,]\\d)|(?<=\\.\\d+\\.)(?=\\d))',
+      // a dot groups exactly three digits, except after a lone 0; otherwise it is a decimal point, eg. 1.5 and 0.125 in de-CH and es-MX
+      separators.includes('.') && '(?<=[1-9]|\\d\\d)\\.(?=\\d{3}(?!\\d))',
       space.length && `[${classEscape(space.join(''))}](?=\\d{3}(?!\\d))`
     ].filter(Boolean)
     groupRE = alternatives.length
