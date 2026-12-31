@@ -92,6 +92,14 @@ t('μs, ns, extend units', t => {
 	t.equal(parse('5 μs'), parse('5 µs'))
 	t.equal(parse('1ms 500μs'), 1.5)
 
+	// msec, usec and nsec; Intl prints μsecs in en-CA
+	t.equal(parse('2 msec'), 2)
+	t.equal(parse('2 msecs'), 2)
+	t.equal(parse('500 usec'), 1 / 2)
+	t.equal(parse('500 µsec'), 1 / 2)
+	t.equal(parse('3 millisecs, 500 μsecs'), 3.5)
+	t.equal(parse('500000 nsec'), 1 / 2)
+
 	t.end()
 })
 
