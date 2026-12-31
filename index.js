@@ -1,6 +1,6 @@
 import en from './locale/en.js'
 
-const durationRE = /(\d+(?::\d+){1,2}(?:\.\d*)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*((?:\p{L}[\p{L}\p{M}]{0,13})?)/gu
+const durationRE = /(\d+(?::\d+){1,2}(?:\.\d*)?|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*(?:(\p{L}[\p{L}\p{M}]{0,13})(\.(?!\d))?)?/gu
 
 // a leading minus: ASCII hyphen-minus or U+2212 MINUS SIGN, which Intl prints in eg. sv, fi and nb
 const minusRE = /^\s*[-\u2212]/
@@ -91,9 +91,11 @@ export default function parse(str = '', format = 'ms') {
   durationRE.lastIndex = 0
   for (let m; (m = durationRE.exec(s));) {
     const segs = m[1].split(':')
+    // Prefer a locale's dotted abbreviation (fr: m. = month), leaving .5 for the next number.
+    const dotted = m[3] && unit[m[2].toLowerCase() + '.']
     // if no units: clock ends in seconds, else find next smallest units or fall back to format value
     // eg. 1:30:00 -> 1h30m0s, 1:30 -> 1m30s, 1h30 -> 1h30m
-    let v = m[2] ? lookupUnit(unit, m[2])
+    let v = m[2] ? dotted ?? lookupUnit(unit, m[2])
       : segs.length > 1 ? 1000 * 60 ** (segs.length - 1)
       : prev ? smaller(unit, prev) : f
 

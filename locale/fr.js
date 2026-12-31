@@ -3,7 +3,7 @@ import en from './en.js'
 const unit = Object.create(en)
 
 unit.année = unit.an = unit.a = en.y
-unit.mois = en.mo
+unit.mois = unit['m.'] = en.mo
 unit.semaine = unit.sem = en.w
 unit.jour = unit.j = en.d
 unit.heure = en.h

@@ -418,6 +418,20 @@ t('locale short forms', t => {
 	t.end()
 })
 
+t('French short month unit', t => {
+	parse.unit = fr
+	t.equal(parse('2\u202Fm.'), 2 * mo)
+	t.equal(parse('2\u00A0m.', 'mo'), 2)
+	t.equal(parse('2 m'), 2 * m)
+	t.equal(parse('2\u00A0min'), 2 * m)
+	t.equal(parse('2 min.'), 2 * m)
+	t.equal(parse('1m.5s'), m + .5 * s)
+
+	parse.unit = en
+	t.equal(parse('2m.'), 2 * m)
+	t.end()
+})
+
 t('locale narrow forms', t => {
 	// unit names that Intl.DurationFormat prints with style: 'narrow'
 	parse.unit = ru
