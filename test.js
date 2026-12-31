@@ -448,7 +448,7 @@ t('locale separators', t => {
 	t.equal(parse('30.000,65 seconds'), 30000650)
 	t.equal(parse('30 000,65 seconds'), 30000650)
 	t.equal(parse('30_000,65 seconds'), 30000650)
-	t.equal(parse('1.2.3,5s'), 123500)
+	t.equal(parse('1_2_3,5s'), 123500)
 	// every component's decimal separator must be normalized, not just the first
 	t.equal(parse('1,5 s 1,5 s'), 3000)
 	t.equal(parse('2,5h 3,5h'), 21600000)
@@ -502,6 +502,30 @@ t('locale apostrophe digit groups', t => {
 		t.equal(parse("1'234 Stunden"), 1234 * h)
 		t.equal(parse('1\u2019234 Stunden'), 1234 * h)
 		t.equal(parse('1.234 Stunden'), 1234 * h)
+	} finally { parse.unit = en }
+	t.end()
+})
+
+t('locale decimal point', t => {
+	try {
+		// Intl.NumberFormat writes a decimal point in de-CH and es-MX
+		parse.unit = de
+		t.equal(parse('1.5 Stunden'), 1.5 * h)
+		t.equal(parse('0.125 h'), 0.125 * h)
+		t.equal(parse('-2.25 h 1.5 min'), -(2.25 * h + 1.5 * m))
+		t.equal(parse("1'234.5 h"), 1234.5 * h)
+		// three digits after the dot are still a group
+		t.equal(parse('1.234 h'), 1234 * h)
+		t.equal(parse('10.000 h'), 10000 * h)
+		t.equal(parse('1.234.567,5 ms'), 1234567.5)
+
+		parse.unit = es
+		t.equal(parse('1.5 horas'), 1.5 * h)
+
+		// two digits are still a clock segment in id
+		parse.unit = id
+		t.equal(parse('1.5 jam'), 1.5 * h)
+		t.equal(parse('1.30 jam'), 1 * h + 30 * m)
 	} finally { parse.unit = en }
 	t.end()
 })
