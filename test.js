@@ -408,6 +408,11 @@ t('locale short forms', t => {
 
 	parse.unit = es
 	t.equal(parse('2 sem.', 'd'), 14)
+	// doubled plural abbreviations that Intl prints for es-CL
+	t.equal(parse('2 aa.'), 2 * y)
+	t.equal(parse('2 mm.'), 2 * mo)
+	t.equal(parse('2 dd.'), 2 * d)
+	t.equal(parse('2 dd., 3 h, 4 min, 5 s'), 2 * d + 3 * h + 4 * m + 5 * s)
 
 	parse.unit = id
 	t.equal(parse('5 md'), 5)
